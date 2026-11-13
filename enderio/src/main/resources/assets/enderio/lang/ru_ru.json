@@ -607,5 +607,7 @@
   "tooltip.enderio.soul_bound": "Привязанная душа: %s",
   "tooltip.enderio.tool.soul_vial.health": "Здоровье: %s/%s",
   "tooltip.enderio.tool.void_vial.hint": "Собирает сферы опыта от имени игрока, может вставлять XP в цистерны или выпивать игрок.",
-  "tooltip.enderio.tool.void_vial.stored_experience": "Сохранено: %s уровней + %s опыт"
+  "tooltip.enderio.tool.void_vial.stored_experience": "Сохранено: %s уровней + %s опыт",
+  "guidebook.enderio.book_title": "Руководство Ender IO",
+  "guidebook.enderio.landing_text": "Добро пожаловать в руководство Ender IO!"
 }
