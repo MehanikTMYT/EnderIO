@@ -54,7 +54,7 @@ dependencyResolutionManagement {
             name = "ModMaven"
             url = uri("https://modmaven.dev")
             content {
-                includeGroup("mezz.jei")
+                // fleet EMI-only policy (26.1.2): JEI removed, see compat/emi
                 includeGroup("mcjty.theoneprobe")
                 includeGroup("appeng")
                 includeGroup("mekanism")
@@ -139,6 +139,7 @@ dependencyResolutionManagement {
             content {
                 includeGroup("com.enderio")
                 includeGroup("net.neoforged")
+                includeGroup("dev.emi")
             }
         }
     }

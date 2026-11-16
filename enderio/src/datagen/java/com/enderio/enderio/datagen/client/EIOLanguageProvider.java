@@ -7,7 +7,7 @@ import com.enderio.enderio.api.conduits.ConduitApi;
 import com.enderio.enderio.api.io.RedstoneControl;
 import com.enderio.enderio.client.content.keymaps.KeymapHandler;
 import com.enderio.enderio.compat.jade.EIOJadePlugin;
-import com.enderio.enderio.compat.jei.JEILang;
+import com.enderio.enderio.compat.emi.EIOEmiLang;
 import com.enderio.enderio.content.advancements.AdvancementsLang;
 import com.enderio.enderio.content.armory.ArmoryLang;
 import com.enderio.enderio.content.capacitors.CapacitorLang;
@@ -55,7 +55,7 @@ public class EIOLanguageProvider extends LanguageProvider {
         addEntities();
         addToolsLang();
         addFiltersLang();
-        addJeiLang();
+        addEmiLang();
         addGlassLang();
         addMachineLang();
         addItems();
@@ -289,22 +289,22 @@ public class EIOLanguageProvider extends LanguageProvider {
         add(FiltersLang.GUI_CONFIRM, "Confirm");
     }
 
-    private void addJeiLang() {
-        add(JEILang.FIRE_CRAFTING_TITLE, "Fire Crafting");
-        add(JEILang.FIRE_CRAFTING_VALID_BLOCKS, "Valid Blocks:");
-        add(JEILang.FIRE_CRAFTING_VALID_DIMENSIONS, "Valid Dimensions:");
-        add(JEILang.FIRE_CRAFTING_CHANCE, "%s%% Chance");
-        add(JEILang.FIRE_CRAFTING_DROPS, "Drops %s");
+    private void addEmiLang() {
+        add(EIOEmiLang.FIRE_CRAFTING_TITLE, "Fire Crafting");
+        add(EIOEmiLang.FIRE_CRAFTING_VALID_BLOCKS, "Valid Blocks:");
+        add(EIOEmiLang.FIRE_CRAFTING_VALID_DIMENSIONS, "Valid Dimensions:");
+        add(EIOEmiLang.FIRE_CRAFTING_CHANCE, "%s%% Chance");
+        add(EIOEmiLang.FIRE_CRAFTING_DROPS, "Drops %s");
 
-        add(JEILang.ALLOY_SMELTING_TITLE, "Alloy Smelting");
-        add(JEILang.ENCHANTER_TITLE, "Enchanting");
-        add(JEILang.SAG_MILL_TITLE, "SAG Milling");
-        add(JEILang.SLICING_TITLE, "Slicing");
-        add(JEILang.SOUL_BINDING_TITLE, "Soul Binding");
-        add(JEILang.TANK_TITLE, "Fluid Tank");
-        add(JEILang.SOUL_ENGINE_TITLE, "Soul Engine");
-        add(JEILang.VAT_TITLE, "VAT Fermentation");
-        add(JEILang.WEATHER_CHANGE_TITLE, "Weather Obelisk");
+        add(EIOEmiLang.ALLOY_SMELTING_TITLE, "Alloy Smelting");
+        add(EIOEmiLang.ENCHANTER_TITLE, "Enchanting");
+        add(EIOEmiLang.SAG_MILL_TITLE, "SAG Milling");
+        add(EIOEmiLang.SLICING_TITLE, "Slicing");
+        add(EIOEmiLang.SOUL_BINDING_TITLE, "Soul Binding");
+        add(EIOEmiLang.TANK_TITLE, "Fluid Tank");
+        add(EIOEmiLang.SOUL_ENGINE_TITLE, "Soul Engine");
+        add(EIOEmiLang.VAT_TITLE, "VAT Fermentation");
+        add(EIOEmiLang.WEATHER_CHANGE_TITLE, "Weather Obelisk");
     }
 
     private void addGlassLang() {

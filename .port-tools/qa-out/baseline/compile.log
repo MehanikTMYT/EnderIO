@@ -1,0 +1,762 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.4.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Calculating task graph as no cached configuration is available for tasks: :enderio:compileJava
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :buildSrc:generateExternalPluginSpecBuilders
+> Task :buildSrc:extractPrecompiledScriptPluginPlugins
+> Task :buildSrc:generateScriptPluginAdapters
+> Task :buildSrc:pluginDescriptors
+> Task :buildSrc:processResources
+> Task :buildSrc:compilePluginsBlocks
+> Task :buildSrc:generatePrecompiledScriptPluginAccessors
+> Task :buildSrc:compileKotlin
+> Task :buildSrc:compileJava NO-SOURCE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:classes
+> Task :buildSrc:jar
+
+> Configure project :
+Release type: dev
+
+> Configure project :enderio
+Building Ender IO version 9.0.7.0-dev+b2ac8b4d9b
+
+> Task :enderio:createMinecraftArtifacts
+Loaded 127 artifacts from /root/home/forks/EnderIO-9.0.7/enderio/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+[1m*** Started working on [4mdownloadManifest[23;0m[23;0m
+  ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
+ [1m[92m✓[23;0m Completed [4mdownloadManifest[23;0m in 1.81s
+[1m*** Started working on [4mdownloadJson[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.04s
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+[1m*** Started working on [4mdownloadServer[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.11s
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.11s
+[1m*** Started working on [4mpreProcessJar[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mpreProcessJar[23;0m in 0.00s
+[1m*** Started working on [4mdecompile[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mdecompile[23;0m in 0.01s
+[1m*** Started working on [4mpatch[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mpatch[23;0m in 0.00s
+[1m*** Started working on [4mapplyNeoforgePatches[23;0m[23;0m
+ ↳ Running external tool io.codechicken:DiffPatch:2.0.0.36:all
+ [1m[92m✓[23;0m Completed [4mapplyNeoforgePatches[23;0m in 9.73s
+[1m*** Started working on [4mtransformSources[23;0m[23;0m
+ ↳ Running external tool net.neoforged.jst:jst-cli-bundle:2.0.11
+
+> Task :endercore:createMinecraftArtifacts
+Loaded 127 artifacts from /root/home/forks/EnderIO-9.0.7/endercore/build/tmp/createMinecraftArtifacts/nfrt_artifact_manifest.properties
+[1m*** Started working on [4mdownloadManifest[23;0m[23;0m
+Waiting for lock on downloadManifest_271487b88a13cbe35ef8f66d7fe7972b4b9fd6be...  ↓ https://piston-meta.mojang.com/mc/game/version_manifest_v2.json
+ [1m[92m✓[23;0m Completed [4mdownloadManifest[23;0m in 3.05s
+[1m*** Started working on [4mdownloadJson[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.02s
+[1m*** Started working on [4mdownloadServer[23;0m[23;0m
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.19s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 0.19s
+[1m*** Started working on [4mpreProcessJar[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mpreProcessJar[23;0m in 0.00s
+[1m*** Started working on [4mdecompile[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mdecompile[23;0m in 0.00s
+[1m*** Started working on [4mpatch[23;0m[23;0m
+ [1m[92m♻[23;0m Used cache of [4mpatch[23;0m in 0.00s
+[1m*** Started working on [4mapplyNeoforgePatches[23;0m[23;0m
+Waiting for lock on applyNeoforgePatches_9d4dadb465df07dbaf8a962c69d4fd565479d28a............. [1m[92m♻[23;0m Used cache of [4mapplyNeoforgePatches[23;0m in 9.04s
+[1m*** Started working on [4mtransformSources[23;0m[23;0m
+ ↳ Running external tool net.neoforged.jst:jst-cli-bundle:2.0.11
+ [1m[92m✓[23;0m Completed [4mtransformSources[23;0m in 26.62s
+[1m*** Started working on [4mrecompile[23;0m[23;0m
+ 92 items on the compile classpath
+ 0 items on the sourcepath
+ Compiling 6882 source files
+
+> Task :enderio:createMinecraftArtifacts
+ [1m[92m✓[23;0m Completed [4mtransformSources[23;0m in 26.07s
+[1m*** Started working on [4mrecompile[23;0m[23;0m
+ 92 items on the compile classpath
+ 0 items on the sourcepath
+ Compiling 6882 source files
+
+> Task :endercore:createMinecraftArtifacts
+Copied 18752 resource files
+ [1m[92m✓[23;0m Completed [4mrecompile[23;0m in 103.98s
+[1m*** Started working on [4mmergeWithSources[23;0m[23;0m
+
+> Task :enderio:createMinecraftArtifacts
+Copied 18752 resource files
+ [1m[92m✓[23;0m Completed [4mrecompile[23;0m in 108.06s
+[1m*** Started working on [4mmergeWithSources[23;0m[23;0m
+
+> Task :endercore:createMinecraftArtifacts
+ [1m[92m✓[23;0m Completed [4mmergeWithSources[23;0m in 4.11s
+Total runtime: 149.73s
+
+
+> Task :enderio:createMinecraftArtifacts
+ [1m[92m✓[23;0m Completed [4mmergeWithSources[23;0m in 3.88s
+Total runtime: 152.80s
+
+
+> Task :endercore:compileJava
+/root/home/forks/EnderIO-9.0.7/endercore/src/main/java/com/enderio/core/client/gui/widgets/BaseEnumPickerWidget.java:215: warning: [removal] EnderScreen in com.enderio.core.client.gui.screen has been deprecated and marked for removal
+    private static class SelectionScreen extends Screen implements EnderScreen {
+                                                                   ^
+/root/home/forks/EnderIO-9.0.7/endercore/src/main/java/com/enderio/core/client/gui/screen/EnderContainerScreen.java:60: warning: [removal] LegacyBaseBlockEntityMenu in com.enderio.core.common.menu has been deprecated and marked for removal
+        if (menu instanceof LegacyBaseBlockEntityMenu<?> baseBlockEntityMenu
+                            ^
+/root/home/forks/EnderIO-9.0.7/endercore/src/main/java/com/enderio/core/client/gui/screen/EIOScreen.java:25: warning: [removal] EnderScreen in com.enderio.core.client.gui.screen has been deprecated and marked for removal
+        implements EnderScreen {
+                   ^
+/root/home/forks/EnderIO-9.0.7/endercore/src/main/java/com/enderio/core/client/gui/screen/EIOScreen.java:68: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+        graphics.blit(RenderPipelines.GUI_TEXTURED, getBackgroundImage(), getGuiLeft(), getGuiTop(), 0, 0, imageWidth, imageHeight, 256, 256);
+                                                                          ^
+/root/home/forks/EnderIO-9.0.7/endercore/src/main/java/com/enderio/core/client/gui/screen/EIOScreen.java:68: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+        graphics.blit(RenderPipelines.GUI_TEXTURED, getBackgroundImage(), getGuiLeft(), getGuiTop(), 0, 0, imageWidth, imageHeight, 256, 256);
+                                                                                        ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+5 warnings
+
+> Task :enderio:compileJava
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/compat/emi/category/FireCraftingEmiRenderer.java:26: error: class FireCraftingRenderer is public, should be declared in a file named FireCraftingRenderer.java
+public class FireCraftingRenderer extends PictureInPictureRenderer<FireCraftingRenderer.State> {
+       ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/menu/ConduitMenu.java:62: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+    private final IItemHandlerModifiable conduitInventory;
+                  ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/menu/ConduitMenu.java:113: warning: [removal] SlotItemHandler in net.neoforged.neoforge.items has been deprecated and marked for removal
+                addSlot(new SlotItemHandler(conduitInventory, i, pos.x, pos.y));
+                            ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/menu/ConduitMenu.java:137: warning: [removal] IItemHandler in net.neoforged.neoforge.items has been deprecated and marked for removal
+    public IItemHandler getConduitInventory() {
+           ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/menu/ConduitMenu.java:224: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+            var stack = conduitInventory.getStackInSlot(slot);
+                                        ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/menu/ConduitMenu.java:342: warning: [removal] ItemStackHandler in net.neoforged.neoforge.items has been deprecated and marked for removal
+    private class ClientConduitInventory extends ItemStackHandler {
+                                                 ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/bundle/ConduitBundleBlockEntity.java:722: warning: [removal] getSlots() in IItemHandler has been deprecated and marked for removal
+            for (int i = 0; i < inventory.getSlots(); i++) {
+                                         ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/bundle/ConduitBundleBlockEntity.java:723: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+                ItemStack stack = inventory.getStackInSlot(i);
+                                           ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/bundle/ConduitBundleBlockEntity.java:817: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+    public IItemHandlerModifiable getConnectionInventory(Holder<Conduit<?, ?>> conduit, Direction side) {
+           ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/bundle/ConduitBundleBlockEntity.java:1407: warning: [removal] getSlots() in IItemHandler has been deprecated and marked for removal
+                    if (itemWithSlot.isValidInContainer(inventory.getSlots())) {
+                                                                 ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/bundle/ConduitBundleBlockEntity.java:1507: warning: [removal] getSlots() in IItemHandler has been deprecated and marked for removal
+                        for (int i = 0; i < Math.max(inventory.getSlots(), inventoryCopy.getSlots()); i++) {
+                                                                                        ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/bundle/ConduitBundleBlockEntity.java:1518: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+        public IItemHandlerModifiable getInventory(Direction side) {
+               ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/bundle/ConduitBundleBlockEntity.java:1578: warning: [removal] ItemStackHandler in net.neoforged.neoforge.items has been deprecated and marked for removal
+        private class ConnectionInventory extends ItemStackHandler {
+                                                  ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/conduits/bundle/ConduitBundle.java:180: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+    IItemHandlerModifiable getConnectionInventory(Holder<Conduit<?, ?>> conduit, Direction side);
+    ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/network/IConduitNodeAttachment.java:37: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+    IItemHandlerModifiable getConnectionInventory(Holder<Conduit<?, ?>> conduit, Direction side);
+    ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/conduits/connection/ConduitBlockConnection.java:71: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+    public IItemHandlerModifiable inventory() {
+           ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/conduits/network/node/ConduitNode.java:136: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+    IItemHandlerModifiable getInventory(Direction side);
+    ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/network/ConduitNodeImpl.java:209: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+    public IItemHandlerModifiable getInventory(Direction side) {
+           ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/bundle/ConduitBundleBlock.java:574: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+                    .getStackInSlot(RedstoneConduit.INSERT_FILTER_SLOT)
+                    ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/type/item/ItemConduitTicker.java:67: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+                .getStackInSlot(ItemConduit.EXTRACT_FILTER_SLOT)
+                ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/type/item/ItemConduitTicker.java:147: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+                            .getStackInSlot(ItemConduit.INSERT_FILTER_SLOT)
+                            ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/type/fluid/FluidConduitTicker.java:88: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+                .getStackInSlot(FluidConduit.EXTRACT_FILTER_SLOT)
+                ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/type/fluid/FluidConduitTicker.java:92: warning: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability has been deprecated and marked for removal
+                var filteredStack = extractFilter.test(IFluidHandler.of(extractHandler), fluidResource.toStack(maxExtract));
+                                                       ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/type/fluid/FluidConduitTicker.java:123: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+                    .getStackInSlot(FluidConduit.INSERT_FILTER_SLOT)
+                    ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/type/fluid/FluidConduitTicker.java:127: warning: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability has been deprecated and marked for removal
+                    var filteredStack = insertFilter.test(IFluidHandler.of(insertHandler), fluidResource.toStack(amountToInsert));
+                                                          ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/type/redstone/RedstoneConduitTicker.java:36: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+                    .getStackInSlot(RedstoneConduit.EXTRACT_FILTER_SLOT)
+                    ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/filters/AbstractFilterMenu.java:184: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+        private final IItemHandlerModifiable itemHandler;
+                      ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/filters/AbstractFilterMenu.java:188: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+        public InventoryFilterAccess(ItemStack stack, IItemHandlerModifiable itemHandler, int slot,
+                                                      ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/filters/AbstractFilterMenu.java:211: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+            return itemHandler.getStackInSlot(slot).equals(stack);
+                              ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/filters/AbstractFilterItem.java:69: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+    public void openMenu(ServerPlayer player, IItemHandlerModifiable itemHandler, int slot, @Nullable Runnable goBackRunnable) {
+                                              ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/filters/AbstractFilterItem.java:70: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+        var filterStack = itemHandler.getStackInSlot(slot);
+                                     ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/filter/FilterMenuProvider.java:12: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+    void openMenu(ServerPlayer player, IItemHandlerModifiable itemHandler, int slot, @Nullable Runnable goBackRunnable);
+                                       ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/filters/fluid/EnderFluidFilter.java:57: warning: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability has been deprecated and marked for removal
+    public FluidStack test(@Nullable IFluidHandler target, FluidStack stack) {
+                                     ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/filter/FluidFilter.java:16: warning: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability has been deprecated and marked for removal
+    FluidStack test(@Nullable IFluidHandler target, FluidStack stack);
+                              ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/tools/hang_glider/PlayerMovementHandler.java:100: warning: [removal] IntegrationManager in com.enderio.enderio.api.integration has been deprecated and marked for removal
+            IntegrationManager.forAll(integration -> integration.getGliderMovementInfo(player).ifPresent(infos::add));
+            ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/tools/hang_glider/PlayerMovementHandler.java:100: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+            IntegrationManager.forAll(integration -> integration.getGliderMovementInfo(player).ifPresent(infos::add));
+                                      ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/glider/GliderMovementInfo.java:7: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+public record GliderMovementInfo(double acceleration, double maxSpeed, double fallSpeed, Integration cause) {
+                                                                                         ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/glider/GliderMovementInfo.java:7: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+public record GliderMovementInfo(double acceleration, double maxSpeed, double fallSpeed, Integration cause) {
+                                                                                         ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/Integration.java:55: warning: [removal] ClientIntegration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+    default ClientIntegration getClientIntegration() {
+            ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/Integration.java:56: warning: [removal] ClientIntegration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+        return ClientIntegration.NOOP;
+               ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/foundation/integrations/EnderIOSelfIntegration.java:15: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+public class EnderIOSelfIntegration implements Integration {
+                                               ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/foundation/integrations/EnderIOSelfIntegration.java:33: warning: [removal] ClientIntegration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+    public ClientIntegration getClientIntegration() {
+           ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/foundation/integrations/Integrations.java:8: warning: [removal] IntegrationManager in com.enderio.enderio.api.integration has been deprecated and marked for removal
+        IntegrationManager.addIntegration(EnderIOSelfIntegration.INSTANCE);
+        ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/foundation/integrations/EnderIOSelfClientIntegration.java:5: warning: [removal] ClientIntegration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+public class EnderIOSelfClientIntegration implements ClientIntegration {
+                                                     ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/foundation/integrations/EnderIOSelfClientIntegration.java:7: warning: [removal] ClientIntegration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+    public static final ClientIntegration INSTANCE = new EnderIOSelfClientIntegration();
+                        ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:17: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+    private static final List<Integration> ALL_INTEGRATIONS = new ArrayList<>();
+                              ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:19: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+    public static <T extends Integration> IntegrationWrapper<T> wrapper(String modid, Supplier<Supplier<T>> integration, IEventBus modEventBus) {
+                             ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:19: warning: [removal] IntegrationWrapper in com.enderio.enderio.api.integration has been deprecated and marked for removal
+    public static <T extends Integration> IntegrationWrapper<T> wrapper(String modid, Supplier<Supplier<T>> integration, IEventBus modEventBus) {
+                                          ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:20: warning: [removal] IntegrationWrapper in com.enderio.enderio.api.integration has been deprecated and marked for removal
+        return new IntegrationWrapper<>(modid, integration, modEventBus);
+                   ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:23: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+    public static void addIntegration(Integration integration) {
+                                      ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:27: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+    public static boolean noneMatch(Predicate<Integration> predicate) {
+                                              ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:31: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+    public static boolean allMatch(Predicate<Integration> predicate) {
+                                             ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:35: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+    public static boolean anyMatch(Predicate<Integration> predicate) {
+                                             ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:39: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+    public static void forAll(Consumer<Integration> consumer) {
+                                       ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:43: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+    public static <T> Optional<T> findFirst(Function<Integration, Optional<T>> mapper) {
+                                                     ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:47: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+    public static <T> Optional<T> getFirst(Function<Integration, Optional<T>> mapper) {
+                                                    ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:51: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+    public static void executeIf(Predicate<Integration> condition, Consumer<Integration> consumer) {
+                                           ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:51: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+    public static void executeIf(Predicate<Integration> condition, Consumer<Integration> consumer) {
+                                                                            ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:52: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+        for (Integration integration : ALL_INTEGRATIONS) {
+             ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:59: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+    public static <T> List<T> getIf(Predicate<Integration> condition, Function<Integration, T> mapper) {
+                                              ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:59: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+    public static <T> List<T> getIf(Predicate<Integration> condition, Function<Integration, T> mapper) {
+                                                                               ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:61: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+        for (Integration integration : ALL_INTEGRATIONS) {
+             ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:69: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+    public static <T> T collectAll(T empty, Function<Integration, T> function, BiConsumer<T, T> merge) {
+                                                     ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:70: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+        for (Integration integration : ALL_INTEGRATIONS) {
+             ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationWrapper.java:12: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+public class IntegrationWrapper<T extends Integration> {
+                                          ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationWrapper.java:23: warning: [removal] IntegrationManager in com.enderio.enderio.api.integration has been deprecated and marked for removal
+            IntegrationManager.addIntegration(integration);
+            ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/StirlingGeneratorScreen.java:37: warning: [removal] ProgressWidget in com.enderio.enderio.client.foundation.widgets has been deprecated and marked for removal
+        addRenderableOnly(new ProgressWidget.BottomUp(BG_TEXTURE, menu::getBurnProgress, getGuiLeft() + 80,
+                              ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/StirlingGeneratorScreen.java:37: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+        addRenderableOnly(new ProgressWidget.BottomUp(BG_TEXTURE, menu::getBurnProgress, getGuiLeft() + 80,
+                                                                                         ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/StirlingGeneratorScreen.java:38: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+                getGuiTop() + 52, 14, 14, 176, 0));
+                ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/EnchanterScreen.java:43: warning: [removal] getXSize() in AbstractContainerScreen has been deprecated and marked for removal
+        graphics.centeredText(this.font, component, (width - getXSize()) / 2 + getXSize() / 2,
+                                                             ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/EnchanterScreen.java:43: warning: [removal] getXSize() in AbstractContainerScreen has been deprecated and marked for removal
+        graphics.centeredText(this.font, component, (width - getXSize()) / 2 + getXSize() / 2,
+                                                                               ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/EnchanterScreen.java:44: warning: [removal] getYSize() in AbstractContainerScreen has been deprecated and marked for removal
+                (height - getYSize()) / 2 + 57, colour);
+                          ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/VatScreen.java:55: warning: [removal] ProgressWidget in com.enderio.enderio.client.foundation.widgets has been deprecated and marked for removal
+        addRenderableOnly(new ProgressWidget.BottomUp(VAT_BG, menu::getCraftingProgress, 82 + leftPos, 64 + topPos, 14,
+                              ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/VatScreen.java:122: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+        int x = getGuiLeft() + 63 - minecraft.font.width(text) / 2;
+                ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/VatScreen.java:123: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+        graphics.text(minecraft.font, text, x, getGuiTop() + 32, CommonColors.DARK_GRAY, false);
+                                               ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/VatScreen.java:129: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+        x = getGuiLeft() + 113 - minecraft.font.width(text) / 2;
+            ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/VatScreen.java:130: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+        graphics.text(minecraft.font, text, x, getGuiTop() + 32, CommonColors.DARK_GRAY, false);
+                                               ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/SoulBinderScreen.java:32: warning: [removal] ProgressWidget in com.enderio.enderio.client.foundation.widgets has been deprecated and marked for removal
+        addRenderableOnly(new ProgressWidget.LeftRight(BG_TEXTURE, menu::getCraftingProgress, getGuiLeft() + 80,
+                              ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/SoulBinderScreen.java:32: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+        addRenderableOnly(new ProgressWidget.LeftRight(BG_TEXTURE, menu::getCraftingProgress, getGuiLeft() + 80,
+                                                                                              ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/SoulBinderScreen.java:33: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+                getGuiTop() + 34, 24, 17, 176, 14));
+                ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:44: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+        graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft(), getGuiTop(), 0, 0, imageWidth, imageHeight, 256, 256);
+                                                                ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:44: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+        graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft(), getGuiTop(), 0, 0, imageWidth, imageHeight, 256, 256);
+                                                                              ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:50: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+                    graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft() + 43 + (18 * i), getGuiTop() + 26, 200, 9, 18, 9, 256, 256);
+                                                                            ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:50: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+                    graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft() + 43 + (18 * i), getGuiTop() + 26, 200, 9, 18, 9, 256, 256);
+                                                                                                          ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:52: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+                    graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft() + 43 + (18 * i), getGuiTop() + 26, 200, 0, 18, 9, 256, 256);
+                                                                            ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:52: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+                    graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft() + 43 + (18 * i), getGuiTop() + 26, 200, 0, 18, 9, 256, 256);
+                                                                                                          ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:55: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+                    graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft() + 43 + (18 * i), getGuiTop() + 53, 200, 9, 18, 9, 256, 256);
+                                                                            ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:55: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+                    graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft() + 43 + (18 * i), getGuiTop() + 53, 200, 9, 18, 9, 256, 256);
+                                                                                                          ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:57: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+                    graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft() + 43 + (18 * i), getGuiTop() + 53, 200, 0, 18, 9, 256, 256);
+                                                                            ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:57: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+                    graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft() + 43 + (18 * i), getGuiTop() + 53, 200, 0, 18, 9, 256, 256);
+                                                                                                          ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/WeatherObeliskScreen.java:30: warning: [removal] ProgressWidget in com.enderio.enderio.client.foundation.widgets has been deprecated and marked for removal
+        addRenderableOnly(new ProgressWidget.BottomUp(WEATHER_BG, menu::getCraftingProgress, 81 + leftPos, 28 + topPos,
+                              ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/WiredChargerScreen.java:31: warning: [removal] ProgressWidget in com.enderio.enderio.client.foundation.widgets has been deprecated and marked for removal
+        addRenderableOnly(new ProgressWidget.BottomUp(BG_TEXTURE, menu::getChargeProgress, leftPos + 103, topPos + 18,
+                              ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/conduits/gui/ConduitScreen.java:71: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+            addRenderableWidget(new ConduitSelectionButton(getGuiLeft() + 206, getGuiTop() + 4 + 24 * i, i,
+                                                           ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/conduits/gui/ConduitScreen.java:71: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+            addRenderableWidget(new ConduitSelectionButton(getGuiLeft() + 206, getGuiTop() + 4 + 24 * i, i,
+                                                                               ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/conduits/gui/ConduitScreen.java:87: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, getGuiLeft(), getGuiTop(), 0, 0, imageWidth, imageHeight, 256, 256);
+                                                             ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/conduits/gui/ConduitScreen.java:87: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, getGuiLeft(), getGuiTop(), 0, 0, imageWidth, imageHeight, 256, 256);
+                                                                           ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/conduits/gui/ConduitScreen.java:92: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+            graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, getGuiLeft() + pos.x() - 1, getGuiTop() + pos.y() - 1, 206, 0, 18, 18, 256, 256);
+                                                                 ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/conduits/gui/ConduitScreen.java:92: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+            graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, getGuiLeft() + pos.x() - 1, getGuiTop() + pos.y() - 1, 206, 0, 18, 18, 256, 256);
+                                                                                             ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/conduits/gui/ConduitScreen.java:109: warning: [removal] SlotItemHandler in net.neoforged.neoforge.items has been deprecated and marked for removal
+            if (this.hoveredSlot instanceof SlotItemHandler handlerSlot) {
+                                            ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/conduits/gui/ConduitScreen.java:143: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+                screenType.createScreenWidgets(screenHelper, getGuiLeft(), getGuiTop(), dataAccess);
+                                                             ^
+/root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/conduits/gui/ConduitScreen.java:143: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+                screenType.createScreenWidgets(screenHelper, getGuiLeft(), getGuiTop(), dataAccess);
+                                                                           ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files additionally use or override a deprecated API that is marked for removal.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+1 error
+100 warnings
+
+> Task :enderio:compileJava FAILED
+
+[Incubating] Problems report is available at: file:///root/home/forks/EnderIO-9.0.7/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':enderio:compileJava'.
+> Compilation failed; see the compiler output below.
+  Note: Some input files additionally use or override a deprecated API that is marked for removal.
+  Note: Recompile with -Xlint:deprecation for details.
+  Note: Recompile with -Xlint:unchecked for details.
+  Note: Some input files use or override a deprecated API.
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/menu/ConduitMenu.java:62: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+      private final IItemHandlerModifiable conduitInventory;
+                    ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/menu/ConduitMenu.java:113: warning: [removal] SlotItemHandler in net.neoforged.neoforge.items has been deprecated and marked for removal
+                  addSlot(new SlotItemHandler(conduitInventory, i, pos.x, pos.y));
+                              ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/menu/ConduitMenu.java:137: warning: [removal] IItemHandler in net.neoforged.neoforge.items has been deprecated and marked for removal
+      public IItemHandler getConduitInventory() {
+             ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/menu/ConduitMenu.java:224: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+              var stack = conduitInventory.getStackInSlot(slot);
+                                          ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/menu/ConduitMenu.java:342: warning: [removal] ItemStackHandler in net.neoforged.neoforge.items has been deprecated and marked for removal
+      private class ClientConduitInventory extends ItemStackHandler {
+                                                   ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/bundle/ConduitBundleBlockEntity.java:722: warning: [removal] getSlots() in IItemHandler has been deprecated and marked for removal
+              for (int i = 0; i < inventory.getSlots(); i++) {
+                                           ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/bundle/ConduitBundleBlockEntity.java:723: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+                  ItemStack stack = inventory.getStackInSlot(i);
+                                             ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/bundle/ConduitBundleBlockEntity.java:817: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+      public IItemHandlerModifiable getConnectionInventory(Holder<Conduit<?, ?>> conduit, Direction side) {
+             ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/bundle/ConduitBundleBlockEntity.java:1407: warning: [removal] getSlots() in IItemHandler has been deprecated and marked for removal
+                      if (itemWithSlot.isValidInContainer(inventory.getSlots())) {
+                                                                   ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/bundle/ConduitBundleBlockEntity.java:1507: warning: [removal] getSlots() in IItemHandler has been deprecated and marked for removal
+                          for (int i = 0; i < Math.max(inventory.getSlots(), inventoryCopy.getSlots()); i++) {
+                                                                                          ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/bundle/ConduitBundleBlockEntity.java:1518: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+          public IItemHandlerModifiable getInventory(Direction side) {
+                 ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/bundle/ConduitBundleBlockEntity.java:1578: warning: [removal] ItemStackHandler in net.neoforged.neoforge.items has been deprecated and marked for removal
+          private class ConnectionInventory extends ItemStackHandler {
+                                                    ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/conduits/bundle/ConduitBundle.java:180: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+      IItemHandlerModifiable getConnectionInventory(Holder<Conduit<?, ?>> conduit, Direction side);
+      ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/network/IConduitNodeAttachment.java:37: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+      IItemHandlerModifiable getConnectionInventory(Holder<Conduit<?, ?>> conduit, Direction side);
+      ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/conduits/connection/ConduitBlockConnection.java:71: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+      public IItemHandlerModifiable inventory() {
+             ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/conduits/network/node/ConduitNode.java:136: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+      IItemHandlerModifiable getInventory(Direction side);
+      ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/network/ConduitNodeImpl.java:209: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+      public IItemHandlerModifiable getInventory(Direction side) {
+             ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/bundle/ConduitBundleBlock.java:574: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+                      .getStackInSlot(RedstoneConduit.INSERT_FILTER_SLOT)
+                      ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/type/item/ItemConduitTicker.java:67: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+                  .getStackInSlot(ItemConduit.EXTRACT_FILTER_SLOT)
+                  ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/type/item/ItemConduitTicker.java:147: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+                              .getStackInSlot(ItemConduit.INSERT_FILTER_SLOT)
+                              ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/type/fluid/FluidConduitTicker.java:88: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+                  .getStackInSlot(FluidConduit.EXTRACT_FILTER_SLOT)
+                  ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/type/fluid/FluidConduitTicker.java:92: warning: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability has been deprecated and marked for removal
+                  var filteredStack = extractFilter.test(IFluidHandler.of(extractHandler), fluidResource.toStack(maxExtract));
+                                                         ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/type/fluid/FluidConduitTicker.java:123: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+                      .getStackInSlot(FluidConduit.INSERT_FILTER_SLOT)
+                      ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/type/fluid/FluidConduitTicker.java:127: warning: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability has been deprecated and marked for removal
+                      var filteredStack = insertFilter.test(IFluidHandler.of(insertHandler), fluidResource.toStack(amountToInsert));
+                                                            ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/conduits/type/redstone/RedstoneConduitTicker.java:36: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+                      .getStackInSlot(RedstoneConduit.EXTRACT_FILTER_SLOT)
+                      ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/filters/AbstractFilterMenu.java:184: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+          private final IItemHandlerModifiable itemHandler;
+                        ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/filters/AbstractFilterMenu.java:188: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+          public InventoryFilterAccess(ItemStack stack, IItemHandlerModifiable itemHandler, int slot,
+                                                        ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/filters/AbstractFilterMenu.java:211: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+              return itemHandler.getStackInSlot(slot).equals(stack);
+                                ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/filters/AbstractFilterItem.java:69: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+      public void openMenu(ServerPlayer player, IItemHandlerModifiable itemHandler, int slot, @Nullable Runnable goBackRunnable) {
+                                                ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/filters/AbstractFilterItem.java:70: warning: [removal] getStackInSlot(int) in IItemHandler has been deprecated and marked for removal
+          var filterStack = itemHandler.getStackInSlot(slot);
+                                       ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/filter/FilterMenuProvider.java:12: warning: [removal] IItemHandlerModifiable in net.neoforged.neoforge.items has been deprecated and marked for removal
+      void openMenu(ServerPlayer player, IItemHandlerModifiable itemHandler, int slot, @Nullable Runnable goBackRunnable);
+                                         ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/filters/fluid/EnderFluidFilter.java:57: warning: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability has been deprecated and marked for removal
+      public FluidStack test(@Nullable IFluidHandler target, FluidStack stack) {
+                                       ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/filter/FluidFilter.java:16: warning: [removal] IFluidHandler in net.neoforged.neoforge.fluids.capability has been deprecated and marked for removal
+      FluidStack test(@Nullable IFluidHandler target, FluidStack stack);
+                                ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/tools/hang_glider/PlayerMovementHandler.java:100: warning: [removal] IntegrationManager in com.enderio.enderio.api.integration has been deprecated and marked for removal
+              IntegrationManager.forAll(integration -> integration.getGliderMovementInfo(player).ifPresent(infos::add));
+              ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/content/tools/hang_glider/PlayerMovementHandler.java:100: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+              IntegrationManager.forAll(integration -> integration.getGliderMovementInfo(player).ifPresent(infos::add));
+                                        ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/glider/GliderMovementInfo.java:7: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+  public record GliderMovementInfo(double acceleration, double maxSpeed, double fallSpeed, Integration cause) {
+                                                                                           ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/glider/GliderMovementInfo.java:7: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+  public record GliderMovementInfo(double acceleration, double maxSpeed, double fallSpeed, Integration cause) {
+                                                                                           ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/Integration.java:55: warning: [removal] ClientIntegration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+      default ClientIntegration getClientIntegration() {
+              ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/Integration.java:56: warning: [removal] ClientIntegration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+          return ClientIntegration.NOOP;
+                 ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/foundation/integrations/EnderIOSelfIntegration.java:15: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+  public class EnderIOSelfIntegration implements Integration {
+                                                 ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/foundation/integrations/EnderIOSelfIntegration.java:33: warning: [removal] ClientIntegration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+      public ClientIntegration getClientIntegration() {
+             ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/foundation/integrations/Integrations.java:8: warning: [removal] IntegrationManager in com.enderio.enderio.api.integration has been deprecated and marked for removal
+          IntegrationManager.addIntegration(EnderIOSelfIntegration.INSTANCE);
+          ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/foundation/integrations/EnderIOSelfClientIntegration.java:5: warning: [removal] ClientIntegration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+  public class EnderIOSelfClientIntegration implements ClientIntegration {
+                                                       ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/foundation/integrations/EnderIOSelfClientIntegration.java:7: warning: [removal] ClientIntegration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+      public static final ClientIntegration INSTANCE = new EnderIOSelfClientIntegration();
+                          ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:17: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+      private static final List<Integration> ALL_INTEGRATIONS = new ArrayList<>();
+                                ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:19: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+      public static <T extends Integration> IntegrationWrapper<T> wrapper(String modid, Supplier<Supplier<T>> integration, IEventBus modEventBus) {
+                               ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:19: warning: [removal] IntegrationWrapper in com.enderio.enderio.api.integration has been deprecated and marked for removal
+      public static <T extends Integration> IntegrationWrapper<T> wrapper(String modid, Supplier<Supplier<T>> integration, IEventBus modEventBus) {
+                                            ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:20: warning: [removal] IntegrationWrapper in com.enderio.enderio.api.integration has been deprecated and marked for removal
+          return new IntegrationWrapper<>(modid, integration, modEventBus);
+                     ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:23: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+      public static void addIntegration(Integration integration) {
+                                        ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:27: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+      public static boolean noneMatch(Predicate<Integration> predicate) {
+                                                ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:31: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+      public static boolean allMatch(Predicate<Integration> predicate) {
+                                               ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:35: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+      public static boolean anyMatch(Predicate<Integration> predicate) {
+                                               ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:39: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+      public static void forAll(Consumer<Integration> consumer) {
+                                         ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:43: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+      public static <T> Optional<T> findFirst(Function<Integration, Optional<T>> mapper) {
+                                                       ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:47: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+      public static <T> Optional<T> getFirst(Function<Integration, Optional<T>> mapper) {
+                                                      ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:51: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+      public static void executeIf(Predicate<Integration> condition, Consumer<Integration> consumer) {
+                                             ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:51: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+      public static void executeIf(Predicate<Integration> condition, Consumer<Integration> consumer) {
+                                                                              ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:52: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+          for (Integration integration : ALL_INTEGRATIONS) {
+               ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:59: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+      public static <T> List<T> getIf(Predicate<Integration> condition, Function<Integration, T> mapper) {
+                                                ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:59: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+      public static <T> List<T> getIf(Predicate<Integration> condition, Function<Integration, T> mapper) {
+                                                                                 ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:61: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+          for (Integration integration : ALL_INTEGRATIONS) {
+               ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:69: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+      public static <T> T collectAll(T empty, Function<Integration, T> function, BiConsumer<T, T> merge) {
+                                                       ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationManager.java:70: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+          for (Integration integration : ALL_INTEGRATIONS) {
+               ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationWrapper.java:12: warning: [removal] Integration in com.enderio.enderio.api.integration has been deprecated and marked for removal
+  public class IntegrationWrapper<T extends Integration> {
+                                            ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/api/integration/IntegrationWrapper.java:23: warning: [removal] IntegrationManager in com.enderio.enderio.api.integration has been deprecated and marked for removal
+              IntegrationManager.addIntegration(integration);
+              ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/StirlingGeneratorScreen.java:37: warning: [removal] ProgressWidget in com.enderio.enderio.client.foundation.widgets has been deprecated and marked for removal
+          addRenderableOnly(new ProgressWidget.BottomUp(BG_TEXTURE, menu::getBurnProgress, getGuiLeft() + 80,
+                                ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/StirlingGeneratorScreen.java:37: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+          addRenderableOnly(new ProgressWidget.BottomUp(BG_TEXTURE, menu::getBurnProgress, getGuiLeft() + 80,
+                                                                                           ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/StirlingGeneratorScreen.java:38: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+                  getGuiTop() + 52, 14, 14, 176, 0));
+                  ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/EnchanterScreen.java:43: warning: [removal] getXSize() in AbstractContainerScreen has been deprecated and marked for removal
+          graphics.centeredText(this.font, component, (width - getXSize()) / 2 + getXSize() / 2,
+                                                               ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/EnchanterScreen.java:43: warning: [removal] getXSize() in AbstractContainerScreen has been deprecated and marked for removal
+          graphics.centeredText(this.font, component, (width - getXSize()) / 2 + getXSize() / 2,
+                                                                                 ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/EnchanterScreen.java:44: warning: [removal] getYSize() in AbstractContainerScreen has been deprecated and marked for removal
+                  (height - getYSize()) / 2 + 57, colour);
+                            ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/VatScreen.java:55: warning: [removal] ProgressWidget in com.enderio.enderio.client.foundation.widgets has been deprecated and marked for removal
+          addRenderableOnly(new ProgressWidget.BottomUp(VAT_BG, menu::getCraftingProgress, 82 + leftPos, 64 + topPos, 14,
+                                ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/VatScreen.java:122: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+          int x = getGuiLeft() + 63 - minecraft.font.width(text) / 2;
+                  ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/VatScreen.java:123: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+          graphics.text(minecraft.font, text, x, getGuiTop() + 32, CommonColors.DARK_GRAY, false);
+                                                 ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/VatScreen.java:129: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+          x = getGuiLeft() + 113 - minecraft.font.width(text) / 2;
+              ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/VatScreen.java:130: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+          graphics.text(minecraft.font, text, x, getGuiTop() + 32, CommonColors.DARK_GRAY, false);
+                                                 ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/SoulBinderScreen.java:32: warning: [removal] ProgressWidget in com.enderio.enderio.client.foundation.widgets has been deprecated and marked for removal
+          addRenderableOnly(new ProgressWidget.LeftRight(BG_TEXTURE, menu::getCraftingProgress, getGuiLeft() + 80,
+                                ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/SoulBinderScreen.java:32: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+          addRenderableOnly(new ProgressWidget.LeftRight(BG_TEXTURE, menu::getCraftingProgress, getGuiLeft() + 80,
+                                                                                                ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/SoulBinderScreen.java:33: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+                  getGuiTop() + 34, 24, 17, 176, 14));
+                  ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:44: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+          graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft(), getGuiTop(), 0, 0, imageWidth, imageHeight, 256, 256);
+                                                                  ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:44: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+          graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft(), getGuiTop(), 0, 0, imageWidth, imageHeight, 256, 256);
+                                                                                ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:50: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+                      graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft() + 43 + (18 * i), getGuiTop() + 26, 200, 9, 18, 9, 256, 256);
+                                                                              ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:50: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+                      graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft() + 43 + (18 * i), getGuiTop() + 26, 200, 9, 18, 9, 256, 256);
+                                                                                                            ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:52: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+                      graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft() + 43 + (18 * i), getGuiTop() + 26, 200, 0, 18, 9, 256, 256);
+                                                                              ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:52: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+                      graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft() + 43 + (18 * i), getGuiTop() + 26, 200, 0, 18, 9, 256, 256);
+                                                                                                            ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:55: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+                      graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft() + 43 + (18 * i), getGuiTop() + 53, 200, 9, 18, 9, 256, 256);
+                                                                              ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:55: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+                      graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft() + 43 + (18 * i), getGuiTop() + 53, 200, 9, 18, 9, 256, 256);
+                                                                                                            ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:57: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+                      graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft() + 43 + (18 * i), getGuiTop() + 53, 200, 0, 18, 9, 256, 256);
+                                                                              ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/ImpulseHopperScreen.java:57: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+                      graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getGuiLeft() + 43 + (18 * i), getGuiTop() + 53, 200, 0, 18, 9, 256, 256);
+                                                                                                            ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/WeatherObeliskScreen.java:30: warning: [removal] ProgressWidget in com.enderio.enderio.client.foundation.widgets has been deprecated and marked for removal
+          addRenderableOnly(new ProgressWidget.BottomUp(WEATHER_BG, menu::getCraftingProgress, 81 + leftPos, 28 + topPos,
+                                ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/machines/gui/screen/WiredChargerScreen.java:31: warning: [removal] ProgressWidget in com.enderio.enderio.client.foundation.widgets has been deprecated and marked for removal
+          addRenderableOnly(new ProgressWidget.BottomUp(BG_TEXTURE, menu::getChargeProgress, leftPos + 103, topPos + 18,
+                                ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/conduits/gui/ConduitScreen.java:71: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+              addRenderableWidget(new ConduitSelectionButton(getGuiLeft() + 206, getGuiTop() + 4 + 24 * i, i,
+                                                             ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/conduits/gui/ConduitScreen.java:71: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+              addRenderableWidget(new ConduitSelectionButton(getGuiLeft() + 206, getGuiTop() + 4 + 24 * i, i,
+                                                                                 ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/conduits/gui/ConduitScreen.java:87: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+          graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, getGuiLeft(), getGuiTop(), 0, 0, imageWidth, imageHeight, 256, 256);
+                                                               ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/conduits/gui/ConduitScreen.java:87: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+          graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, getGuiLeft(), getGuiTop(), 0, 0, imageWidth, imageHeight, 256, 256);
+                                                                             ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/conduits/gui/ConduitScreen.java:92: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+              graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, getGuiLeft() + pos.x() - 1, getGuiTop() + pos.y() - 1, 206, 0, 18, 18, 256, 256);
+                                                                   ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/conduits/gui/ConduitScreen.java:92: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+              graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, getGuiLeft() + pos.x() - 1, getGuiTop() + pos.y() - 1, 206, 0, 18, 18, 256, 256);
+                                                                                               ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/conduits/gui/ConduitScreen.java:109: warning: [removal] SlotItemHandler in net.neoforged.neoforge.items has been deprecated and marked for removal
+              if (this.hoveredSlot instanceof SlotItemHandler handlerSlot) {
+                                              ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/conduits/gui/ConduitScreen.java:143: warning: [removal] getGuiLeft() in AbstractContainerScreen has been deprecated and marked for removal
+                  screenType.createScreenWidgets(screenHelper, getGuiLeft(), getGuiTop(), dataAccess);
+                                                               ^
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/client/content/conduits/gui/ConduitScreen.java:143: warning: [removal] getGuiTop() in AbstractContainerScreen has been deprecated and marked for removal
+                  screenType.createScreenWidgets(screenHelper, getGuiLeft(), getGuiTop(), dataAccess);
+                                                                             ^
+  Note: Some input files use unchecked or unsafe operations.
+  /root/home/forks/EnderIO-9.0.7/enderio/src/main/java/com/enderio/enderio/compat/emi/category/FireCraftingEmiRenderer.java:26: error: class FireCraftingRenderer is public, should be declared in a file named FireCraftingRenderer.java
+  public class FireCraftingRenderer extends PictureInPictureRenderer<FireCraftingRenderer.State> {
+         ^
+  1 error
+  100 warnings
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 4m 22s
+13 actionable tasks: 13 executed
+Configuration cache entry stored.
+EXIT=1

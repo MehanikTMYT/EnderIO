@@ -99,9 +99,11 @@ dependencies {
 //        classifier("api")
 //    })
 
-    // JEI
-    compileOnly(libs.bundles.jeiApi)
-    localRuntime(libs.bundles.jei)
+    // EMI (fleet EMI-only policy: JEI removed, see compat/emi)
+    compileOnly(variantOf(libs.emi) {
+        classifier("api")
+    })
+    localRuntime(libs.emi)
 
     // CC: Tweaked
 //    compileOnly(libs.bundles.ccTweakedApi)
