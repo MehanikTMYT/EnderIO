@@ -24,6 +24,7 @@ sourceSets {
     }
 }
 
+
 configurations {
     val localRuntime by creating
 
@@ -112,6 +113,14 @@ dependencies {
     gametestImplementation("net.neoforged:testframework:${neoforgeVersionRange}") {
         isTransitive = false
     }
+    val gametestRuntimeOnly by configurations.getting
+    gametestImplementation(project(":enderio"))
+    gametestImplementation(sourceSets.main.get().output)
+
+    val gametestCompileOnly by configurations.getting
+    gametestCompileOnly(project(":enderio"))
+
+    gametestRuntimeOnly(mekanism)
 }
 
 val neoforgeVersion: String by project
@@ -122,7 +131,7 @@ neoForge {
     }
 
     addModdingDependenciesTo(sourceSets.getByName("datagen"))
-//    addModdingDependenciesTo(sourceSets.getByName("gametest"))
+    addModdingDependenciesTo(sourceSets.getByName("gametest"))
 
     mods {
         create("enderio_modded_conduits") {
@@ -130,9 +139,9 @@ neoForge {
             sourceSet(sourceSets.getByName("main"))
         }
 
-//        create("enderio_modded_conduits_tests") {
-//            sourceSet(sourceSets.getByName("gametest"))
-//        }
+        create("enderio_modded_conduits_tests") {
+            sourceSet(sourceSets.getByName("gametest"))
+        }
     }
 
     runs {
@@ -153,13 +162,12 @@ neoForge {
             loadedMods.set(listOf(mods.getByName("enderio_modded_conduits")))
         }
 
-        // TODO: When we add gametests for modded conduits...
-//        create("gameTestServer") {
-//            type = "gameTestServer"
-//
-//            sourceSet = sourceSets.getByName("gametest")
-//            loadedMods.set(listOf(mods.getByName("enderio_modded_conduits"), mods.getByName("enderio_modded_conduits_tests")))
-//        }
+        create("gameTestServer") {
+            type = "gameTestServer"
+
+            sourceSet = sourceSets["gametest"]
+            loadedMods.set(listOf(mods.getByName("enderio_modded_conduits"), mods.getByName("enderio_modded_conduits_tests")))
+        }
     }
 
     unitTest {

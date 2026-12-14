@@ -1,0 +1,84 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.4.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :buildSrc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :buildSrc:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :buildSrc:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :buildSrc:compilePluginsBlocks UP-TO-DATE
+> Task :buildSrc:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :buildSrc:generateScriptPluginAdapters UP-TO-DATE
+> Task :buildSrc:compileKotlin UP-TO-DATE
+> Task :buildSrc:compileJava NO-SOURCE
+> Task :buildSrc:compileGroovy NO-SOURCE
+> Task :buildSrc:pluginDescriptors UP-TO-DATE
+> Task :buildSrc:processResources UP-TO-DATE
+> Task :buildSrc:classes UP-TO-DATE
+> Task :buildSrc:jar UP-TO-DATE
+
+> Configure project :
+Release type: dev
+
+> Configure project :enderio
+Building Ender IO version 9.0.6.20-port-26.1.2+b289fcd55e
+
+> Task :endercore:createMinecraftArtifacts UP-TO-DATE
+> Task :endercore:compileJava UP-TO-DATE
+> Task :enderio:createMinecraftArtifacts UP-TO-DATE
+> Task :enderio:compileJava UP-TO-DATE
+> Task :enderio:generateModMetadata UP-TO-DATE
+> Task :enderio:processResources UP-TO-DATE
+> Task :enderio:classes UP-TO-DATE
+
+> Task :enderio:compileGametestJava
+/root/home/forks/.agent-sandbox/eio-chem-conduits-20261214/EnderIO/enderio/src/gametest/java/com/enderio/enderio/gametests/conduits/chemical/ChemicalConduitTests.java:6: error: package com.enderio.modded_conduits.common.modules.mekanism does not exist
+import com.enderio.modded_conduits.common.modules.mekanism.MekanismModule;
+                                                          ^
+/root/home/forks/.agent-sandbox/eio-chem-conduits-20261214/EnderIO/enderio/src/gametest/java/com/enderio/enderio/gametests/conduits/chemical/ChemicalConduitTests.java:7: error: package com.enderio.modded_conduits.common.modules.mekanism.chemical does not exist
+import com.enderio.modded_conduits.common.modules.mekanism.chemical.ChemicalConduitConnectionConfig;
+                                                                   ^
+/root/home/forks/.agent-sandbox/eio-chem-conduits-20261214/EnderIO/enderio/src/gametest/java/com/enderio/enderio/gametests/conduits/chemical/ChemicalConduitTests.java:43: error: cannot find symbol
+            var chemicalConduit = helper.getConduit(MekanismModule.CHEMICAL);
+                                                    ^
+  symbol:   variable MekanismModule
+  location: class ChemicalConduitTests
+/root/home/forks/.agent-sandbox/eio-chem-conduits-20261214/EnderIO/enderio/src/gametest/java/com/enderio/enderio/gametests/conduits/chemical/ChemicalConduitTests.java:55: error: package ChemicalConduitConnectionConfig does not exist
+                        ChemicalConduitConnectionConfig.DEFAULT.withIsExtract(true).withIsInsert(false).withExtractRedstoneControl(RedstoneControl.NEVER_ACTIVE)))
+                                                       ^
+/root/home/forks/.agent-sandbox/eio-chem-conduits-20261214/EnderIO/enderio/src/gametest/java/com/enderio/enderio/gametests/conduits/chemical/ChemicalConduitTests.java:59: error: package ChemicalConduitConnectionConfig does not exist
+                    .setConnectionConfig(chemicalConduit, Direction.SOUTH, ChemicalConduitConnectionConfig.DEFAULT.withIsExtract(false).withIsInsert(true)))
+                                                                                                          ^
+5 errors
+
+> Task :enderio:compileGametestJava FAILED
+
+[Incubating] Problems report is available at: file:///root/home/forks/.agent-sandbox/eio-chem-conduits-20261214/EnderIO/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':enderio:compileGametestJava'.
+> Compilation failed; see the compiler output below.
+  /root/home/forks/.agent-sandbox/eio-chem-conduits-20261214/EnderIO/enderio/src/gametest/java/com/enderio/enderio/gametests/conduits/chemical/ChemicalConduitTests.java:43: error: cannot find symbol
+              var chemicalConduit = helper.getConduit(MekanismModule.CHEMICAL);
+                                                      ^
+    symbol:   variable MekanismModule
+    location: class ChemicalConduitTests
+  /root/home/forks/.agent-sandbox/eio-chem-conduits-20261214/EnderIO/enderio/src/gametest/java/com/enderio/enderio/gametests/conduits/chemical/ChemicalConduitTests.java:6: error: package com.enderio.modded_conduits.common.modules.mekanism does not exist
+  import com.enderio.modded_conduits.common.modules.mekanism.MekanismModule;
+                                                            ^
+  /root/home/forks/.agent-sandbox/eio-chem-conduits-20261214/EnderIO/enderio/src/gametest/java/com/enderio/enderio/gametests/conduits/chemical/ChemicalConduitTests.java:7: error: package com.enderio.modded_conduits.common.modules.mekanism.chemical does not exist
+  import com.enderio.modded_conduits.common.modules.mekanism.chemical.ChemicalConduitConnectionConfig;
+                                                                     ^
+  /root/home/forks/.agent-sandbox/eio-chem-conduits-20261214/EnderIO/enderio/src/gametest/java/com/enderio/enderio/gametests/conduits/chemical/ChemicalConduitTests.java:55: error: package ChemicalConduitConnectionConfig does not exist
+                          ChemicalConduitConnectionConfig.DEFAULT.withIsExtract(true).withIsInsert(false).withExtractRedstoneControl(RedstoneControl.NEVER_ACTIVE)))
+                                                         ^
+  /root/home/forks/.agent-sandbox/eio-chem-conduits-20261214/EnderIO/enderio/src/gametest/java/com/enderio/enderio/gametests/conduits/chemical/ChemicalConduitTests.java:59: error: package ChemicalConduitConnectionConfig does not exist
+                      .setConnectionConfig(chemicalConduit, Direction.SOUTH, ChemicalConduitConnectionConfig.DEFAULT.withIsExtract(false).withIsInsert(true)))
+                                                                                                            ^
+  5 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 17s
+16 actionable tasks: 1 executed, 15 up-to-date
