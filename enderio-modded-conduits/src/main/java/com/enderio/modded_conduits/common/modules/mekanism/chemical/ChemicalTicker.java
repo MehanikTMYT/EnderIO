@@ -1,175 +1,149 @@
-//package com.enderio.modded_conduits.common.modules.mekanism.chemical;
-//
-//import com.enderio.enderio.api.conduits.Conduit;
-//import com.enderio.enderio.api.conduits.connection.ConduitBlockConnection;
-//import com.enderio.enderio.api.conduits.connection.path.ConduitConnectionPath;
-//import com.enderio.enderio.api.conduits.network.ConduitNetwork;
-//import com.enderio.enderio.api.conduits.ticker.ConduitTickerBase;
-//import com.enderio.modded_conduits.common.modules.mekanism.MekanismModule;
-//import com.google.common.collect.Maps;
-//import mekanism.api.Action;
-//import mekanism.api.chemical.Chemical;
-//import mekanism.api.chemical.ChemicalStack;
-//import mekanism.api.chemical.IChemicalHandler;
-//import net.minecraft.core.Holder;
-//import net.minecraft.server.level.ServerLevel;
-//
-//import java.util.List;
-//import java.util.Map;
-//import java.util.Objects;
-//
-//public class ChemicalTicker extends ConduitTickerBase<ChemicalConduit> {
-//
-//    public static final ChemicalTicker INSTANCE = new ChemicalTicker();
-//
-//    private ChemicalTicker() {
-//        super(MekanismModule.TYPE_CHEMICAL::get);
-//    }
-//
-//    @Override
-//    protected void tickNetwork(ServerLevel level, ConduitNetwork network, List<Holder<Conduit<?, ?>>> tickableConduits) {
-//        Map<ConduitConnectionPath, Long> insertedPerPath = Maps.newHashMap();
-//
-//        for (var channel : network.allChannels()) {
-//            for (var extractConnection : network.extractConnections(channel)) {
-//                var insertPaths = network.insertConnectionsFrom(extractConnection);
-//                if (insertPaths.isEmpty()) {
-//                    continue;
-//                }
-//
-//                var extractConduit = extractConnection.node().conduit(conduitType());
-//                final long transferRate = extractConduit.value().transferRatePerTick() * conduitType().getTickRate(extractConduit);
-//
-//                IChemicalHandler extractHandler = extractConnection
-//                        .getSidedCapability(MekanismModule.Capabilities.CHEMICAL);
-//                if (extractHandler == null) {
-//                    continue;
-//                }
-//
-//                long remaining = transferRate;
-//
-//                for (int i = 0; i < extractHandler.getChemicalTanks() && remaining > 0; i++) {
-//                    if (extractHandler.getChemicalInTank(i).isEmpty()) {
-//                        continue;
-//                    }
-//
-//                    Chemical chemical = extractHandler.getChemicalInTank(i).getChemical();
-//                    remaining = doChemicalTransfer(chemical, remaining, extractConnection, insertPaths, insertedPerPath);
-//                }
-//            }
-//        }
-//    }
-//
-//    private long doChemicalTransfer(Chemical chemical, long maxTransfer, ConduitBlockConnection extractConnection,
-//            List<ConduitConnectionPath> insertPaths, Map<ConduitConnectionPath, Long> insertedPerPath) {
-//        var receiverHandler = Objects
-//                .requireNonNull(extractConnection.getSidedCapability(MekanismModule.Capabilities.CHEMICAL));
-//
-//        // Attempt to drain chemical from the target.
-//        var extractedChemical = receiverHandler.extractChemical(new ChemicalStack(chemical, maxTransfer),
-//                Action.SIMULATE);
-//        if (extractedChemical.isEmpty()) {
-//            return maxTransfer;
-//        }
-//
-//        // Test the extracted fluid against the target
-//        var extractFilter = extractConnection.inventory()
-//                .getStackInSlot(ChemicalConduit.EXTRACT_FILTER_SLOT)
-//                .getCapability(MekanismModule.Capabilities.CHEMICAL_FILTER);
-//
-//        if (extractFilter != null) {
-//            extractedChemical = extractFilter.test(receiverHandler, extractedChemical);
-//            if (extractedChemical.isEmpty()) {
-//                return maxTransfer;
-//            }
-//        }
-//
-//        // Insert into any available blocks
-//        for (var insertPath : insertPaths) {
-//            var insertConnection = insertPath.end();
-//            final long maxInsertSpeed = insertPath.property(ChemicalConduit.PATH_MAX_TRANSFER_RATE);
-//
-//            // Calculate remaining 'speed' for this path
-//            long remaining = maxInsertSpeed - insertedPerPath.getOrDefault(insertPath, 0L);
-//            if (remaining <= 0) {
-//                continue;
-//            }
-//
-//            IChemicalHandler insertHandler = insertConnection.getSidedCapability(MekanismModule.Capabilities.CHEMICAL);
-//            if (insertHandler == null) {
-//                continue;
-//            }
-//
-//            var chemicalToInsert = extractedChemical.copy();
-//
-//            // Limit to path's max speed
-//            if (chemicalToInsert.getAmount() > remaining) {
-//                chemicalToInsert.setAmount(remaining);
-//            }
-//
-//            // Test fluid against insert filter.
-//            var insertFilter = insertConnection.inventory()
-//                    .getStackInSlot(ChemicalConduit.INSERT_FILTER_SLOT)
-//                    .getCapability(MekanismModule.Capabilities.CHEMICAL_FILTER);
-//
-//            if (insertFilter != null) {
-//                chemicalToInsert = insertFilter.test(insertHandler, chemicalToInsert);
-//                if (chemicalToInsert.isEmpty()) {
-//                    continue;
-//                }
-//            }
-//
-//            // Attempt to transfer chemical.
-//            var transferredChemical = tryChemicalTransfer(insertHandler, receiverHandler, chemicalToInsert, true);
-//
-//            // Deduct the transferred chemical from our maximum transfer.
-//            maxTransfer -= transferredChemical.getAmount();
-//
-//            // Store the amount transferred in this path
-//            insertedPerPath.compute(insertPath, (k, v) -> v == null ? transferredChemical.getAmount() : v + transferredChemical.getAmount());
-//
-//            if (maxTransfer <= 0) {
-//                break;
-//            }
-//        }
-//
-//        return maxTransfer;
-//    }
-//
-//    public static ChemicalStack tryChemicalTransfer(IChemicalHandler chemicalDestination,
-//            IChemicalHandler chemicalSource, int maxAmount, boolean doTransfer) {
-//        ChemicalStack drainable = chemicalSource.extractChemical(maxAmount, Action.SIMULATE);
-//        return !drainable.isEmpty()
-//                ? tryChemicalTransfer_Internal(chemicalDestination, chemicalSource, drainable, doTransfer)
-//                : ChemicalStack.EMPTY;
-//    }
-//
-//    public static ChemicalStack tryChemicalTransfer(IChemicalHandler chemicalDestination,
-//            IChemicalHandler chemicalSource, ChemicalStack resource, boolean doTransfer) {
-//        ChemicalStack drainable = chemicalSource.extractChemical(resource, Action.SIMULATE);
-//        return !drainable.isEmpty() && ChemicalStack.isSameChemical(resource, drainable)
-//                ? tryChemicalTransfer_Internal(chemicalDestination, chemicalSource, drainable, doTransfer)
-//                : ChemicalStack.EMPTY;
-//    }
-//
-//    private static ChemicalStack tryChemicalTransfer_Internal(IChemicalHandler chemicalDestination,
-//            IChemicalHandler chemicalSource, ChemicalStack drainable, boolean doTransfer) {
-//        long fillableAmount = drainable.getAmount()
-//                - chemicalDestination.insertChemical(drainable, Action.SIMULATE).getAmount();
-//        if (fillableAmount > 0) {
-//            drainable.setAmount(fillableAmount);
-//            if (!doTransfer) {
-//                return drainable;
-//            }
-//
-//            ChemicalStack drained = chemicalSource.extractChemical(drainable, Action.EXECUTE);
-//            if (!drained.isEmpty()) {
-//                long remainder = chemicalDestination.insertChemical(drained, Action.EXECUTE).getAmount();
-//                drained.setAmount(drained.getAmount() - remainder);
-//                return drained;
-//            }
-//        }
-//
-//        return ChemicalStack.EMPTY;
-//    }
-//}
+package com.enderio.modded_conduits.common.modules.mekanism.chemical;
+
+import com.enderio.enderio.api.conduits.Conduit;
+import com.enderio.enderio.api.conduits.connection.ConduitBlockConnection;
+import com.enderio.enderio.api.conduits.connection.path.ConduitConnectionPath;
+import com.enderio.enderio.api.conduits.network.ConduitNetwork;
+import com.enderio.enderio.api.conduits.ticker.ConduitTickerBase;
+import com.enderio.modded_conduits.common.modules.mekanism.MekanismModule;
+import com.google.common.collect.Maps;
+import mekanism.api.chemical.ChemicalResource;
+import net.minecraft.core.Holder;
+import net.minecraft.server.level.ServerLevel;
+import net.neoforged.neoforge.transfer.ResourceHandler;
+import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
+import net.neoforged.neoforge.transfer.transaction.Transaction;
+
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
+public class ChemicalTicker extends ConduitTickerBase<ChemicalConduit> {
+
+    public static final ChemicalTicker INSTANCE = new ChemicalTicker();
+
+    private ChemicalTicker() {
+        super(MekanismModule.TYPE_CHEMICAL::get);
+    }
+
+    @Override
+    protected void tickNetwork(ServerLevel level, ConduitNetwork network, List<Holder<Conduit<?, ?>>> tickableConduits) {
+        Map<ConduitConnectionPath, Long> insertedPerPath = Maps.newHashMap();
+
+        for (var channel : network.allChannels()) {
+            for (var extractConnection : network.extractConnections(channel)) {
+                var insertPaths = network.insertConnectionsFrom(extractConnection);
+                if (insertPaths.isEmpty()) {
+                    continue;
+                }
+
+                ResourceHandler<ChemicalResource> extractHandler = extractConnection
+                        .getSidedCapability(MekanismModule.Capabilities.CHEMICAL);
+                if (extractHandler == null) {
+                    continue;
+                }
+
+                var extractConduit = extractConnection.node().conduit(conduitType());
+                final long transferRate = extractConduit.value().transferRatePerTick()
+                        * conduitType().getTickRate(extractConduit);
+
+                long remaining = transferRate;
+
+                for (int i = 0; i < extractHandler.size() && remaining > 0; i++) {
+                    ChemicalResource resource = extractHandler.getResource(i);
+                    if (resource.isEmpty()) {
+                        continue;
+                    }
+
+                    remaining = doChemicalTransfer(resource, remaining, extractConnection, insertPaths,
+                            insertedPerPath);
+                }
+            }
+        }
+    }
+
+    private long doChemicalTransfer(ChemicalResource resource, long maxTransfer, ConduitBlockConnection extractConnection,
+            List<ConduitConnectionPath> insertPaths, Map<ConduitConnectionPath, Long> insertedPerPath) {
+
+        var extractHandler = Objects
+                .requireNonNull(extractConnection.getSidedCapability(MekanismModule.Capabilities.CHEMICAL));
+
+        try (Transaction transaction = Transaction.openRoot()) {
+            int maxExtract;
+            try (Transaction nestedTransaction = Transaction.open(transaction)) {
+                maxExtract = extractHandler.extract(resource, (int) Math.min(maxTransfer, Integer.MAX_VALUE),
+                        nestedTransaction);
+            }
+
+            if (maxExtract <= 0) {
+                return maxTransfer;
+            }
+
+            // Test the extracted chemical against the extract filter.
+            var extractFilter = extractConnection.inventory()
+                    .getStackInSlot(ChemicalConduit.EXTRACT_FILTER_SLOT)
+                    .getCapability(MekanismModule.Capabilities.CHEMICAL_FILTER);
+
+            if (extractFilter != null) {
+                var filteredStack = extractFilter.test(extractHandler, resource.toStack(maxExtract));
+                if (filteredStack.isEmpty()) {
+                    return maxTransfer;
+                }
+
+                maxExtract = filteredStack.amount();
+            }
+
+            // Insert into any available blocks
+            for (var insertPath : insertPaths) {
+                var insertConnection = insertPath.end();
+                final long maxInsertSpeed = insertPath.property(ChemicalConduit.PATH_MAX_TRANSFER_RATE);
+
+                // Calculate remaining 'speed' for this path
+                long remaining = maxInsertSpeed - insertedPerPath.getOrDefault(insertPath, 0L);
+                if (remaining <= 0) {
+                    continue;
+                }
+
+                ResourceHandler<ChemicalResource> insertHandler = insertConnection
+                        .getSidedCapability(MekanismModule.Capabilities.CHEMICAL);
+                if (insertHandler == null) {
+                    continue;
+                }
+
+                int amountToInsert = (int) Math.min(maxExtract, remaining);
+
+                // Test the chemical against the insert filter.
+                var insertFilter = insertConnection.inventory()
+                        .getStackInSlot(ChemicalConduit.INSERT_FILTER_SLOT)
+                        .getCapability(MekanismModule.Capabilities.CHEMICAL_FILTER);
+
+                if (insertFilter != null) {
+                    var filteredStack = insertFilter.test(insertHandler, resource.toStack(amountToInsert));
+                    if (filteredStack.isEmpty()) {
+                        continue;
+                    }
+
+                    amountToInsert = filteredStack.amount();
+                }
+
+                // Attempt to transfer the chemical. The move helper opens its own nested
+                // transaction, so a partial insert never loses the extracted remainder.
+                int transferred = ResourceHandlerUtil.move(extractHandler, insertHandler,
+                        candidate -> candidate.equals(resource), amountToInsert, transaction);
+
+                // Deduct the transferred chemical from our maximum transfer.
+                maxTransfer -= transferred;
+
+                // Store the amount transferred in this path
+                insertedPerPath.compute(insertPath, (k, v) -> v == null ? transferred : v + transferred);
+
+                if (maxTransfer <= 0) {
+                    break;
+                }
+            }
+
+            transaction.commit();
+            return maxTransfer;
+        }
+    }
+}

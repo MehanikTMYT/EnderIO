@@ -4,9 +4,10 @@ emiVersion = "1.1.24-semib939998b+26.1.2"
 ccTweaked = "1.113.1"
 jade = "26.0.6+neoforge"
 athena = "4.7.3"
-ae2 = { strictly = "[26.1.6-alpha,)", prefer = "26.1.6-alpha" }
+ae2 = "26.1.12-SNAPSHOT"
+ae2Mod = "[26.1.6-alpha,)"
 mekanism = { strictly = "[1.21.1-10.7.0,)", prefer = "1.21.1-10.7.16.82" }
-mekanismMod = { strictly = "[10.7.0,)", prefer = "10.7.16.82" } # workaround for Mek having MC version in the version specifier.
+mekanismMod = "[10.8.0,)"
 refinedStorage = { strictly = "[3.0.2,)", prefer = "3.0.5" }
 laserio = "5648871"
 graphlib = { strictly = "[3.0.4, 3.1)", prefer = "3.0.5" }

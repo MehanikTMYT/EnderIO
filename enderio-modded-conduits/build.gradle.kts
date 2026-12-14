@@ -89,12 +89,10 @@ dependencies {
 
     runtimeOnly(libs.ae2)
 
-    // Mekanism
-//    compileOnly(variantOf(libs.mekanism) {
-//        classifier("api")
-//    })
-//
-//    runtimeOnly(libs.mekanism)
+    // Fleet Mekanism for 26.1.2 (optional at runtime in the packaged mod).
+    val mekanism = files(rootProject.file("port-libs/Mekanism-26.1.2-10.8.0.homebaked.jar"))
+    compileOnly(mekanism)
+    runtimeOnly(mekanism)
 
     // Refined Storage
     compileOnly(libs.refinedStorage)
@@ -178,7 +176,7 @@ var generateModMetadata = tasks.register<ProcessResources>("generateModMetadata"
             "minecraft_version_range" to minecraftVersionRange,
             "neoforge_version" to neoforgeVersionRange,
             "mekanism_version_range" to libs.versions.mekanismMod.get(),
-            "ae2_version_range" to libs.versions.ae2.get(),
+            "ae2_version_range" to libs.versions.ae2Mod.get(),
             "refinedstorage_version_range" to libs.versions.refinedStorage.get(),
     )
 

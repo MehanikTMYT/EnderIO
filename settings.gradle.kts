@@ -140,6 +140,7 @@ dependencyResolutionManagement {
                 includeGroup("com.enderio")
                 includeGroup("net.neoforged")
                 includeGroup("dev.emi")
+                includeGroup("org.appliedenergistics")
             }
         }
     }
