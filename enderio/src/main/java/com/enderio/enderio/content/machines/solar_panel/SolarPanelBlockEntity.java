@@ -21,17 +21,14 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.ICapabilityProvider;
-import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 
 public class SolarPanelBlockEntity extends EIOBlockEntity implements SoulBindable {
@@ -49,8 +46,7 @@ public class SolarPanelBlockEntity extends EIOBlockEntity implements SoulBindabl
 
     private Soul boundSoul = Soul.EMPTY;
     private SolarSoul.SoulData soulData;
-    private static boolean reload = false;
-    private boolean reloadCache = !reload;
+    private long soulDataGeneration = -1;
 
     public SolarPanelBlockEntity(BlockEntityType<?> type, BlockPos worldPosition, BlockState blockState, ISolarPanelTier tier) {
         super(type, worldPosition, blockState);
@@ -78,7 +74,7 @@ public class SolarPanelBlockEntity extends EIOBlockEntity implements SoulBindabl
     @Override
     public void onLoad() {
         super.onLoad();
-        reloadCache = !reload;
+        soulDataGeneration = -1;
 
         // Create all energy caches
         if (level instanceof ServerLevel serverLevel) {
@@ -159,7 +155,8 @@ public class SolarPanelBlockEntity extends EIOBlockEntity implements SoulBindabl
     public void bindSoul(Soul newSoul) {
         Preconditions.checkArgument(isSoulValid(newSoul), "Soul is not valid for this block");
         this.boundSoul = newSoul;
-        soulData = newSoul.isEmpty() ? null : SolarSoul.RELOAD_LISTENER.matches(newSoul.entityTypeId()).orElse(null);
+        soulData = newSoul.isEmpty() ? null : SolarSoul.RELOAD_LISTENER.matchesServer(newSoul.entityTypeId()).orElse(null);
+        soulDataGeneration = SolarSoul.RELOAD_LISTENER.serverGeneration();
         setChanged();
     }
 
@@ -167,16 +164,20 @@ public class SolarPanelBlockEntity extends EIOBlockEntity implements SoulBindabl
 
     // region Energy Generation
 
+    private void refreshSoulData() {
+        var listener = SolarSoul.RELOAD_LISTENER;
+        long generation = listener.serverGeneration();
+        if (soulDataGeneration != generation) {
+            soulData = boundSoul.isEmpty() ? null : listener.matchesServer(boundSoul.entityTypeId()).orElse(null);
+            soulDataGeneration = generation;
+        }
+    }
+
     @Override
     public void serverTick() {
-        if (getGenerationRate() > 0) {
-            node.addEnergyToNetwork(getGenerationRate());
-        }
-
-        if (reloadCache != reload && boundSoul.hasEntity()) {
-            Optional<SolarSoul.SoulData> op = SolarSoul.RELOAD_LISTENER.matches(boundSoul.entityType());
-            op.ifPresent(data -> soulData = data);
-            reloadCache = reload;
+        int generationRate = getGenerationRate();
+        if (generationRate > 0) {
+            node.addEnergyToNetwork(generationRate);
         }
 
         // Push energy to non-panel neighbors
@@ -201,6 +202,10 @@ public class SolarPanelBlockEntity extends EIOBlockEntity implements SoulBindabl
     public int getGenerationRate() {
         if (level == null) {
             return 0;
+        }
+
+        if (!level.isClientSide()) {
+            refreshSoulData();
         }
 
         //When should the panel make power
@@ -336,8 +341,8 @@ public class SolarPanelBlockEntity extends EIOBlockEntity implements SoulBindabl
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
 
-        input.read(MachineNBTKeys.ENTITY_STORAGE, Soul.OPTIONAL_CODEC)
-            .ifPresent(soul -> boundSoul = soul);
+        boundSoul = input.read(MachineNBTKeys.ENTITY_STORAGE, Soul.OPTIONAL_CODEC).orElse(Soul.EMPTY);
+        soulDataGeneration = -1;
 
         input.getInt(MachineNBTKeys.ENERGY_STORED)
             .ifPresent(this.node::setEnergyStored);
@@ -355,6 +360,7 @@ public class SolarPanelBlockEntity extends EIOBlockEntity implements SoulBindabl
     protected void applyImplicitComponents(DataComponentGetter components) {
         super.applyImplicitComponents(components);
         boundSoul = components.getOrDefault(EIODataComponents.SOUL, Soul.EMPTY);
+        soulDataGeneration = -1;
         node.setEnergyStored(components.getOrDefault(EIODataComponents.ENERGY, 0));
     }
 
@@ -372,8 +378,4 @@ public class SolarPanelBlockEntity extends EIOBlockEntity implements SoulBindabl
     }
 
     // endregion
-    @SubscribeEvent
-    static void onReload(OnDatapackSyncEvent event) {
-        reload = !reload;
-    }
 }

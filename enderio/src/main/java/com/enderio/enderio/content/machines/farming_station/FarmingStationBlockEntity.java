@@ -52,19 +52,16 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.common.SpecialPlantable;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 public class FarmingStationBlockEntity extends PoweredMachineBlockEntity implements RangedActor, FarmingMachine, SoulBindable {
     private static final QuadraticScalable ENERGY_CAPACITY = new QuadraticScalable(CapacitorModifier.ENERGY_CAPACITY,
@@ -88,8 +85,7 @@ public class FarmingStationBlockEntity extends PoweredMachineBlockEntity impleme
 
     private Soul boundSoul = Soul.EMPTY;
     private FarmSoul.SoulData soulData;
-    private static boolean reload = false;
-    private boolean reloadCache = !reload;
+    private long soulDataGeneration = -1;
 
     private ActionRange actionRange = DEFAULT_RANGE;
 
@@ -135,13 +131,18 @@ public class FarmingStationBlockEntity extends PoweredMachineBlockEntity impleme
             .build();
     }
 
+    private void refreshSoulData() {
+        var listener = FarmSoul.RELOAD_LISTENER;
+        long generation = listener.serverGeneration();
+        if (soulDataGeneration != generation) {
+            soulData = boundSoul.isEmpty() ? null : listener.matchesServer(boundSoul.entityTypeId()).orElse(null);
+            soulDataGeneration = generation;
+        }
+    }
+
     @Override
     public void serverTick() {
-        if (reloadCache != reload && boundSoul.hasEntity()) {
-            Optional<FarmSoul.SoulData> op = FarmSoul.RELOAD_LISTENER.matches(boundSoul.entityType());
-            op.ifPresent(data -> soulData = data);
-            reloadCache = reload;
-        }
+        refreshSoulData();
         // TODO: this is quite icky. need abstractions between tick time and power consumption
         if (canAct(10) && hasEnergy() && getEnergyStorage().getAmountAsInt() >= getMaxEnergyUse() * 10) {
             processFarmTask();
@@ -433,19 +434,22 @@ public class FarmingStationBlockEntity extends PoweredMachineBlockEntity impleme
 
     @Override
     public boolean isSoulValid(Soul soul) {
-        return soul.isEmpty() || FarmSoul.RELOAD_LISTENER.matches(soul.entityTypeId()).isPresent();
+        if (soul.isEmpty()) {
+            return true;
+        }
+        var listener = FarmSoul.RELOAD_LISTENER;
+        return (level != null && level.isClientSide()
+            ? listener.matches(soul.entityTypeId())
+            : listener.matchesServer(soul.entityTypeId())).isPresent();
     }
 
     @Override
     public void bindSoul(Soul newSoul) {
         this.boundSoul = newSoul;
-        this.soulData = newSoul.isEmpty() ? null : FarmSoul.RELOAD_LISTENER.matches(newSoul.entityTypeId()).orElse(null);
+        this.soulData = newSoul.isEmpty() ? null : FarmSoul.RELOAD_LISTENER.matchesServer(newSoul.entityTypeId()).orElse(null);
+        soulDataGeneration = FarmSoul.RELOAD_LISTENER.serverGeneration();
     }
 
-    @SubscribeEvent
-    static void onReload(OnDatapackSyncEvent event) {
-        reload = !reload;
-    }
 
     @Nullable
     @Override
@@ -456,7 +460,7 @@ public class FarmingStationBlockEntity extends PoweredMachineBlockEntity impleme
     @Override
     public void onLoad() {
         super.onLoad();
-        reloadCache = !reload;
+        soulDataGeneration = -1;
         updateLocations();
     }
 
@@ -480,6 +484,7 @@ public class FarmingStationBlockEntity extends PoweredMachineBlockEntity impleme
 
         boundSoul = input.read(MachineNBTKeys.ENTITY_STORAGE, Soul.OPTIONAL_CODEC)
             .orElse(Soul.EMPTY);
+        soulDataGeneration = -1;
     }
 
     @Override
@@ -492,6 +497,7 @@ public class FarmingStationBlockEntity extends PoweredMachineBlockEntity impleme
         }
 
         boundSoul = components.getOrDefault(EIODataComponents.SOUL, Soul.EMPTY);
+        soulDataGeneration = -1;
     }
 
     @Override

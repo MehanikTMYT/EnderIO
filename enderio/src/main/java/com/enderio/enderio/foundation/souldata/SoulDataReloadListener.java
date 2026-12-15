@@ -54,6 +54,10 @@ import java.util.function.Function;
 public class SoulDataReloadListener<T extends SoulData> extends SimpleJsonResourceReloadListener<T> {
     private static final Gson GSON = new Gson();
     public Map<Identifier, T> map = new HashMap<>();
+    // Server reloads and machine reads run on the server thread. Client sync may
+    // replace map in an integrated server's JVM, but cannot replace this snapshot.
+    private Map<Identifier, T> serverMap = Map.of();
+    private long serverGeneration;
     private final String folderName;
     private static final Map<String, SoulDataReloadListener<? extends SoulData>> LOADED_SOUL_DATA = new HashMap<>();
     private static final Logger LOGGER = LogUtils.getLogger();
@@ -66,11 +70,14 @@ public class SoulDataReloadListener<T extends SoulData> extends SimpleJsonResour
 
     @Override
     protected void apply(Map<Identifier, T> soulData, ResourceManager resourceManager, ProfilerFiller profiler) {
-        this.map = new HashMap<>();
+        Map<Identifier, T> next = new HashMap<>();
         for (T soul : soulData.values()) {
-            this.map.put(soul.getKey(), soul);
+            next.put(soul.getKey(), soul);
         }
-        LOGGER.info("Data loader for {} loaded {} jsons", this.folderName, this.map.size());
+        this.serverMap = Map.copyOf(next);
+        this.map = next;
+        this.serverGeneration++;
+        LOGGER.info("Data loader for {} loaded {} jsons", this.folderName, next.size());
     }
 
     /**
@@ -91,7 +98,7 @@ public class SoulDataReloadListener<T extends SoulData> extends SimpleJsonResour
             final Function<Map<Identifier, T>, P> packetFactory) {
         return event -> {
             ServerPlayer player = event.getPlayer();
-            P packet = packetFactory.apply(this.map);
+            P packet = packetFactory.apply(this.serverMap);
 
             if (player == null) {
                 PacketDistributor.sendToAllPlayers(packet);
@@ -121,6 +128,14 @@ public class SoulDataReloadListener<T extends SoulData> extends SimpleJsonResour
         }
 
         return Optional.empty();
+    }
+
+    public long serverGeneration() {
+        return serverGeneration;
+    }
+
+    public Optional<T> matchesServer(Identifier entityType) {
+        return Optional.ofNullable(serverMap.get(entityType));
     }
 
     public static SoulDataReloadListener<? extends SoulData> fromString(String name) {

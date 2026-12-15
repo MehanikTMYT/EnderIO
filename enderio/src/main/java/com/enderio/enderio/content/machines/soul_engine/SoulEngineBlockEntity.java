@@ -44,10 +44,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.ICapabilityProvider;
-import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
@@ -60,7 +57,6 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 
-@EventBusSubscriber
 public class SoulEngineBlockEntity extends PoweredMachineBlockEntity implements SoulBindable {
 
     public static final ICapabilityProvider<SoulEngineBlockEntity, Direction, ResourceHandler<FluidResource>> FLUID_HANDLER_PROVIDER = (be,
@@ -86,8 +82,7 @@ public class SoulEngineBlockEntity extends PoweredMachineBlockEntity implements 
 
     private EngineSoul.SoulData soulData;
     private int burnedTicks = 0;
-    private static boolean reload = false;
-    private boolean reloadCache = !reload;
+    private long soulDataGeneration = -1;
 
     public SoulEngineBlockEntity(BlockPos worldPosition, BlockState blockState) {
         super(EIOBlockEntities.SOUL_ENGINE.get(), worldPosition, blockState, true, CapacitorSupport.REQUIRED, CAPACITOR,
@@ -132,13 +127,18 @@ public class SoulEngineBlockEntity extends PoweredMachineBlockEntity implements 
             .build();
     }
 
+    private void refreshSoulData() {
+        var listener = EngineSoul.RELOAD_LISTENER;
+        long generation = listener.serverGeneration();
+        if (soulDataGeneration != generation) {
+            soulData = boundSoul.isEmpty() ? null : listener.matchesServer(boundSoul.entityTypeId()).orElse(null);
+            soulDataGeneration = generation;
+        }
+    }
+
     @Override
     public void serverTick() {
-        if (reloadCache != reload && boundSoul.hasEntity()) {
-            Optional<EngineSoul.SoulData> op = EngineSoul.RELOAD_LISTENER.matches(boundSoul.entityType());
-            op.ifPresent(data -> soulData = data);
-            reloadCache = reload;
-        }
+        refreshSoulData();
 
         if (soulData != null && isActive()) {
             producePower();
@@ -188,13 +188,20 @@ public class SoulEngineBlockEntity extends PoweredMachineBlockEntity implements 
 
     @Override
     public boolean isSoulValid(Soul soul) {
-        return soul.isEmpty() || EngineSoul.RELOAD_LISTENER.matches(soul.entityTypeId()).isPresent();
+        if (soul.isEmpty()) {
+            return true;
+        }
+        var listener = EngineSoul.RELOAD_LISTENER;
+        return (level != null && level.isClientSide()
+            ? listener.matches(soul.entityTypeId())
+            : listener.matchesServer(soul.entityTypeId())).isPresent();
     }
 
     @Override
     public void bindSoul(Soul newSoul) {
         this.boundSoul = newSoul;
-        this.soulData = newSoul.isEmpty() ? null : EngineSoul.RELOAD_LISTENER.matches(newSoul.entityTypeId()).orElse(null);
+        this.soulData = newSoul.isEmpty() ? null : EngineSoul.RELOAD_LISTENER.matchesServer(newSoul.entityTypeId()).orElse(null);
+        soulDataGeneration = EngineSoul.RELOAD_LISTENER.serverGeneration();
     }
 
     @Override
@@ -242,6 +249,9 @@ public class SoulEngineBlockEntity extends PoweredMachineBlockEntity implements 
     }
 
     private boolean isFluidValid(FluidStack fluidStack) {
+        if (level != null && !level.isClientSide()) {
+            refreshSoulData();
+        }
         if (soulData == null || level == null) {
             return false;
         }
@@ -284,8 +294,8 @@ public class SoulEngineBlockEntity extends PoweredMachineBlockEntity implements 
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         burnedTicks = input.getIntOr(BURNED_TICKS, 0);
-        var bound = input.read(MachineNBTKeys.ENTITY_STORAGE, Soul.OPTIONAL_CODEC);
-        bound.ifPresent(s -> this.boundSoul = s);
+        boundSoul = input.read(MachineNBTKeys.ENTITY_STORAGE, Soul.OPTIONAL_CODEC).orElse(Soul.EMPTY);
+        soulDataGeneration = -1;
 
         updateMachineState(MachineState.NO_POWER, false);
         updateMachineState(MachineState.FULL_POWER,EnergyHandlerUtil.isFull(getEnergyStorage()) && isCapacitorInstalled());
@@ -297,6 +307,7 @@ public class SoulEngineBlockEntity extends PoweredMachineBlockEntity implements 
     protected void applyImplicitComponents(DataComponentGetter components) {
         super.applyImplicitComponents(components);
         boundSoul = components.getOrDefault(EIODataComponents.SOUL, Soul.EMPTY);
+        soulDataGeneration = -1;
 
         SimpleFluidContent storedFluid = components.get(EIODataComponents.ITEM_FLUID_CONTENT);
         if (storedFluid != null) {
@@ -329,11 +340,7 @@ public class SoulEngineBlockEntity extends PoweredMachineBlockEntity implements 
     @Override
     public void onLoad() {
         super.onLoad();
-        reloadCache = !reload;
+        soulDataGeneration = -1;
     }
 
-    @SubscribeEvent
-    static void onReload(OnDatapackSyncEvent event) {
-        reload = !reload;
-    } //TODO verify this loads properly
 }
